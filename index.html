@@ -50,11 +50,12 @@ nav :focus-visible{outline-color:currentColor}
 #theme[data-now=dark] .moon,#theme:not([data-now=dark]) .sun{display:none}
 /* In dark, the top stage keeps each company's colour in a deeper shade */
 nav:not(.past),header{background:light-dark(var(--c),color-mix(in oklab,var(--c) 62%,#000))}
-@media(max-width:480px){nav a{font-size:14px}nav .me{font-size:16px}nav div div{gap:12px}}
-@media(max-width:400px){nav .me span{display:none}}
+nav a{white-space:nowrap}
+@media(max-width:480px){nav .in{gap:8px}nav a{font-size:13px}nav .me{font-size:15px}nav div div{gap:10px}#theme{width:34px;margin:0 -8px 0 -6px}#theme svg{width:18px;height:18px}}
+@media(max-width:350px){nav .me{font-size:14px}nav div div{gap:7px}}
 </style>
 <nav id="nav" data-co="ina" aria-label="Main"><div class="in">
-  <a class="me" href="#top" aria-label="James Ramadhan">James<span>&nbsp;Ramadhan</span></a>
+  <a class="me" href="#top">James Ramadhan</a>
   <div><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
     <button type="button" id="theme" aria-label="Switch to dark background">
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
