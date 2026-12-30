@@ -414,5 +414,70 @@ footer .in{border-top:1px solid var(--line);padding-top:18px}
   });
 }
 </script>
+<style>
+/* Glass look: a floating menu bar, a glass bar on enlarged dashboards, and glass cards */
+:root{--rim:inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 1px rgba(255,255,255,.2),inset 0 -1px 1px rgba(255,255,255,.18);--fall:0 10px 34px rgba(0,0,0,.18)}
+:root nav{top:12px;height:60px;margin-bottom:-60px;padding:0 max(4vw,12px);background:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none}
+:root nav .in{pointer-events:auto;position:relative;min-height:60px;padding:0 24px;border-radius:99px;background:rgba(0,0,0,.07);-webkit-backdrop-filter:blur(14px) saturate(120%);backdrop-filter:blur(14px) saturate(120%);box-shadow:var(--rim),var(--fall);transition:background-color .3s}
+:root nav.past .in{background:color-mix(in srgb,var(--bg) 68%,transparent)}
+:root header{padding-top:clamp(88px,11.5vh,108px)}
+:root{scroll-padding-top:92px}
+:root dialog{position:fixed}
+:root .bar{position:absolute;z-index:1;inset:10px 10px auto;border-radius:26px;background:color-mix(in srgb,var(--card) 70%,transparent);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);box-shadow:var(--rim),var(--fall)}
+:root .bar button{background:color-mix(in srgb,var(--ink) 11%,transparent)}
+:root .pan{max-height:94vh;padding-top:84px}
+@media(max-width:620px){:root .pan{padding-top:172px}:root nav .in{padding:0 16px}}
+@media(max-width:480px){:root nav div div{gap:9px}:root nav a{letter-spacing:-.02em}}
+@media(max-width:370px){:root nav{padding:0 8px}:root nav .in{padding:0 13px}:root nav .me{font-size:13.5px}:root nav div div{gap:7px}}
+
+/* The name is cast in glass, in the colour of the front dashboard. Each role is a slab of coloured glass */
+:root{--bg:light-dark(#fff,#000);background:var(--bg)}
+:root header{background:none;color:var(--ink)}
+:root nav a,:root nav #theme{color:var(--ink)}
+:root nav .in{background:light-dark(rgba(255,255,255,.55),rgba(40,40,44,.5));box-shadow:inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.4)),inset 0 0 0 1px light-dark(rgba(0,0,0,.08),rgba(255,255,255,.16)),0 10px 34px rgba(0,0,0,.12)}
+:root .hello{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:8px}
+:root h1{--hue:light-dark(var(--c),color-mix(in oklab,var(--c) 62%,#fff));font-size:min(11.2vw,146px);line-height:1.12;padding:0 .06em;color:transparent;background:linear-gradient(178deg,color-mix(in oklab,var(--hue) 58%,#fff) 18%,var(--hue) 52%,color-mix(in oklab,var(--hue) 78%,#fff) 84%);-webkit-background-clip:text;background-clip:text;filter:url(#cast)}
+:root .hello p{max-width:none;padding:0}
+:root .deck{--w:min(58vw,760px,calc((100svh - 486px)*16/9))}
+:root .deck button{box-shadow:0 0 0 1px light-dark(rgba(0,0,0,.08),rgba(255,255,255,.14)),0 24px 50px rgba(0,0,0,.18);transform:translateX(calc(var(--o)*66%)) translateZ(calc(var(--a)*-240px)) rotateY(calc(var(--o)*-38deg))}
+:root .deck button::after{background:var(--bg)}
+:root .cap span{opacity:1;color:var(--soft)}
+:root .cap button{border:0;background:light-dark(#f0f0f3,#2a2a2e);box-shadow:var(--rim),0 4px 14px rgba(0,0,0,.12)}:root .cap button:hover{background:var(--ink);color:var(--bg)}
+:root .card:not(.role){background:linear-gradient(165deg,light-dark(#fff,#2b2b30),light-dark(#eeeef2,#151517));box-shadow:inset 0 1.5px 0 light-dark(#fff,rgba(255,255,255,.3)),inset 0 0 0 1px light-dark(rgba(0,0,0,.07),rgba(255,255,255,.1)),0 14px 34px rgba(0,0,0,.08)}
+:root .role{background:linear-gradient(168deg,color-mix(in oklab,var(--card) 88%,#fff),var(--card) 34%,color-mix(in oklab,var(--card) 90%,#000));box-shadow:inset 0 2px 1px rgba(255,255,255,.6),inset 0 0 0 1px rgba(255,255,255,.24),inset 0 -14px 34px rgba(255,255,255,.14),0 24px 50px color-mix(in srgb,var(--c) 26%,transparent)}
+:root .role[data-co=ifg]{--soft:#fff}:root .role[data-co=ifg],:root .role[data-co=astra]{background:linear-gradient(168deg,color-mix(in oklab,var(--card) 94%,#fff),var(--card) 30%,color-mix(in oklab,var(--card) 84%,#000))}
+:root #contact,:root footer{background:none}
+@media(max-width:900px){:root h1{font-size:12.4vw}}
+@media(max-width:620px){:root h1{font-size:19vw;line-height:1}:root .deck{--w2:78vw}}
+
+/* Visitors who ask their device for less transparency get solid panels */
+@media(prefers-reduced-transparency:reduce){:root nav .in,:root nav.past .in,:root .bar{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none!important}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="cast" x="-3%" y="-10%" width="106%" height="130%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b"/><feSpecularLighting in="b" surfaceScale="7" specularConstant=".8" specularExponent="16" lighting-color="#fff" result="l"><feDistantLight azimuth="245" elevation="48"/></feSpecularLighting><feComposite in="l" in2="SourceAlpha" operator="in" result="shine"/><feOffset in="SourceAlpha" dy="9" result="o"/><feGaussianBlur in="o" stdDeviation="9" result="sh"/><feColorMatrix in="sh" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0" result="shade"/><feMerge><feMergeNode in="shade"/><feMergeNode in="SourceGraphic"/><feMergeNode in="shine"/></feMerge></filter></defs><defs id="lenses"></defs></svg>
+<script>
+{
+  const $ = s => document.querySelector(s);
+  // Bent edges, as real glass has. Only Chromium browsers can draw this; the others keep plain frosted glass
+  const chromium = !!navigator.userAgentData?.brands?.some(b => b.brand === 'Chromium');
+  const lens = (el, id, blur, edge, push) => {
+    const w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight); if (!w || !h) return;
+    const r = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, h / 2, w / 2);
+    const k = document.createElement('canvas'); k.width = w; k.height = h; const g = k.getContext('2d'), d = g.createImageData(w, h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const px = x + .5 - w / 2, py = y + .5 - h / 2, qx = Math.abs(px) - w / 2 + r, qy = Math.abs(py) - h / 2 + r;
+      const mx = Math.max(qx, 0), my = Math.max(qy, 0), len = Math.hypot(mx, my), inside = r - len - Math.min(Math.max(qx, qy), 0);
+      let nx = 0, ny = 0; if (len > 0) { nx = mx / len * Math.sign(px); ny = my / len * Math.sign(py); } else if (qx > qy) nx = Math.sign(px); else ny = Math.sign(py);
+      const f = Math.max(0, 1 - Math.max(inside, 0) / edge) ** 2, i = (y * w + x) * 4;
+      d.data[i] = 128 - nx * f * 127; d.data[i + 1] = 128 - ny * f * 127; d.data[i + 2] = 128; d.data[i + 3] = 255;
+    }
+    g.putImageData(d, 0, 0);
+    $('#' + id)?.remove();
+    $('#lenses').insertAdjacentHTML('beforeend', `<filter id="${id}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="${blur}" result="s"/><feImage href="${k.toDataURL()}" x="0" y="0" width="${w}" height="${h}" result="m"/><feDisplacementMap in="s" in2="m" scale="${push}" xChannelSelector="R" yChannelSelector="G"/><feColorMatrix type="saturate" values="1.15"/></filter>`);
+    el.style.backdropFilter = `url(#${id})`;
+  };
+  const bar = $('nav .in'); let wait;
+  if (chromium && !matchMedia('(prefers-reduced-transparency:reduce)').matches) new ResizeObserver(() => { clearTimeout(wait); wait = setTimeout(() => lens(bar, 'lens-nav', 5, 22, 60), 150); }).observe(bar);
+}
+</script>
 </body>
 </html>
